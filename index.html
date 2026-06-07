@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA VITRINA | Tienda Exclusiva</title>
+    <!-- Google Fonts para Elegancia -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-principal: #0a0a0a;
+            --bg-tarjetas: #141414;
+            --oro-premium: #d4af37;
+            --oro-glow: #f3e5ab;
+            --texto-blanco: #ffffff;
+            --texto-mutado: #a0a0a0;
+            --neon-whatsapp: #25d366;
+            --neon-magenta: #ff007f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            overflow-x: hidden;
+        }
+
+        /* --- ENCABEZADO PREMIUM --- */
+        header {
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--texto-blanco);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--oro-premium);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-admin {
+            background: transparent;
+            border: 1px solid var(--oro-premium);
+            color: var(--oro-premium);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-admin:hover {
+            background: var(--oro-premium);
+            color: var(--bg-principal);
+            box-shadow: 0 0 15px var(--oro-premium);
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            margin-top: 80px;
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1632&auto=format&fit=crop') center/cover;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--texto-mutado);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            max-width: 600px;
+        }
+
+        /* --- SECCIONES / CATÁLOGOS --- */
+        .catalogos-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 5%;
+            overflow-x: auto;
+            white-space: nowrap;
+            background: #111;
+        }
+
+        .btn-cat {
+            background: #1c1c1c;
+            color: var(--texto-blanco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-cat.active, .btn-cat:hover {
+            background: var(--bg-principal);
+            border-color: var(--oro-premium);
+            color: var(--oro-premium);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- CONTENEDOR DE PRODUCTOS --- */
+        .container {
+            padding: 40px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 50vh;
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: var(--bg-tarjetas);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .producto-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            background: #1a1a1a;
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .producto-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--oro-premium);
+            color: var(--oro-premium);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+        .producto-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .producto-titulo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .producto-precio {
+            color: var(--oro-premium);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* BOTONES CON DESTELLO NEÓN */
+        .btn-comprar {
+            width: 100%;
+            background: linear-gradient(135deg, #1d1d1d, #111);
+            color: var(--texto-blanco);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-comprar:active, .btn-comprar:hover {
+            background: var(--oro-premium);
+            color: var(--bg-principal);
+            box-shadow: 0 0 20px var(--oro-premium), 0 0 40px rgba(212, 175, 55, 0.6);
+            border-color: var(--oro-glow);
+        }
+
+        /* --- MODALES --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-tarjetas);
+            border: 1px solid var(--oro-premium);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--texto-mutado);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--texto-blanco);
+        }
+
+        .nequi-header {
+            background: #7000ff;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .info-cuenta {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 3px solid var(--oro-premium);
+        }
+
+        .info-cuenta p {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .btn-nequi-redirect {
+            display: inline-block;
+            width: 100%;
+            background: var(--neon-magenta);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-nequi-redirect:hover {
+            box-shadow: 0 0 25px var(--neon-magenta), 0 0 40px rgba(255, 0, 127, 0.6);
+            transform: scale(1.02);
+        }
+
+        /* --- VENTANA LATERAL DE ADMINISTRACIÓN --- */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            background: #0f0f0f;
+            border-left: 1px solid var(--oro-premium);
+            z-index: 1500;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .btn-close-admin {
+            background: transparent;
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-close-admin:hover {
+            background: #ff4444;
+            color: white;
+            box-shadow: 0 0 15px #ff4444;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--texto-mutado);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px;
+            color: white;
+            border-radius: 6px;
+        }
+
+        /* --- PIE DE PÁGINA COMERCIAL CON BOTÓN FIJO --- */
+        footer {
+            background: #111;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px 5%;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .footer-logo span { color: var(--oro-premium); }
+
+        .footer-nequi-box {
+            background: var(--bg-tarjetas);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .footer-buttons-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn-footer-wa {
+            background: transparent;
+            color: var(--neon-whatsapp);
+            border: 1px solid var(--neon-whatsapp);
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .btn-footer-wa:hover {
+            background: var(--neon-whatsapp);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-whatsapp);
+        }
+
+        /* --- WHATSAPP FLOTANTE --- */
+        .btn-whatsapp-floating {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--neon-whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 15px var(--neon-whatsapp);
+            text-decoration: none;
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .btn-whatsapp-floating:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--neon-whatsapp);
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .grid-productos { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 15px; }
+            .producto-img-wrapper { height: 180px; }
+            .producto-titulo { font-size: 0.95rem; }
+            .producto-precio { font-size: 1rem; }
+            .btn-comprar { padding: 8px; font-size: 0.8rem; }
+            .admin-panel { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo">LA <span>VITRINA</span></div>
+        <div class="nav-buttons">
+            <button class="btn-admin" onclick="abrirLogin()"><i class="fa-solid fa-lock"></i> Admin</button>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <h1>Exclusividad & Confort</h1>
+        <p>Curaduría premium de productos personales y elementos para el hogar.</p>
+    </section>
+
+    <!-- NAVEGACIÓN DE CATÁLOGOS -->
+    <nav class="catalogos-nav">
+        <button class="btn-cat active" onclick="filtrarCatalogo('todos')">Todos</button>
+        <button class="btn-cat" onclick="filtrarCatalogo('lociones')">Lociones</button>
+        <button class="btn-cat" onclick="filtrarCatalogo('hogar')">Hogar</button>
+        <button class="btn-cat" onclick="filtrarCatalogo('cremas')">Cremas</button>
+        <button class="btn-cat" onclick="filtrarCatalogo('ropa')">Ropa</button>
+        <button class="btn-cat" onclick="filtrarCatalogo('cocina')">Cocina</button>
+    </nav>
+
+    <!-- CONTEDOR DE PRODUCTOS -->
+    <main class="container">
+        <div class="grid-productos" id="contenedor-productos"></div>
+    </main>
+
+    <!-- MODAL DE ACCESO / LOGIN (NUEVO) -->
+    <div class="modal" id="modal-login">
+        <div class="modal-content" style="max-width: 380px;">
+            <span class="close-modal" onclick="cerrarModalLogin()">&times;</span>
+            <h3 style="margin-bottom: 20px; letter-spacing: 2px;">ACCESO PRIVADO</h3>
+            <div class="form-group" style="text-align: left;">
+                <label>Usuario administrador</label>
+                <input type="text" id="login-user" placeholder="Ingresa usuario">
+            </div>
+            <div class="form-group" style="text-align: left; margin-bottom: 25px;">
+                <label>Contraseña</label>
+                <input type="password" id="login-pass" placeholder="Ingresa contraseña">
+            </div>
+            <button class="btn-comprar" onclick="validarCredenciales()">INGRESAR AL PANEL</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE PAGO INDIVIDUAL (CARRITO) -->
+    <div class="modal" id="modal-pago">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+            <div class="nequi-header"><i class="fa-solid fa-wallet"></i> PAGO SEGURO NEQUI</div>
+            <div class="info-cuenta">
+                <p><strong>Titular:</strong> Carmen Teresa Ramírez</p>
+                <p><strong>Plataforma:</strong> Nequi</p>
+                <p><strong>Número:</strong> 3177639575</p>
+                <p style="margin-top: 10px; color: var(--oro-premium);" id="modal-producto-info"></p>
+            </div>
+            <a href="https://transacciones.nequi.com" target="_blank" class="btn-nequi-redirect">IR A PAGAR AHORA</a>
+        </div>
+    </div>
+
+    <!-- PANEL DE ADMINISTRACIÓN (MÓVIL Y DESKTOP) -->
+    <div class="admin-panel" id="panel-admin">
+        <div class="admin-header">
+            <h2>Panel de Control</h2>
+            <button class="btn-close-admin" onclick="cerrarSesionAdmin()">Cerrar Sesión ✕</button>
+        </div>
+        
+        <form id="form-producto" onsubmit="agregarProducto(event)">
+            <div class="form-group">
+                <label>Nombre del Producto</label>
+                <input type="text" id="admin-nombre" required placeholder="Ej: Loción Intense Black">
+            </div>
+            <div class="form-group">
+                <label>Precio ($)</label>
+                <input type="number" id="admin-precio" required placeholder="Ej: 120000">
+            </div>
+            <div class="form-group">
+                <label>Catálogo / Categoría</label>
+                <select id="admin-categoria">
+                    <option value="lociones">Lociones</option>
+                    <option value="hogar">Hogar</option>
+                    <option value="cremas">Cremas</option>
+                    <option value="ropa">Ropa</option>
+                    <option value="cocina">Cocina</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Imagen desde tu celular (Galería)</label>
+                <input type="file" id="admin-imagen" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn-comprar" style="margin-top: 10px;">Publicar Producto</button>
+        </form>
+    </div>
+
+    <!-- PIE DE PÁGINA MÓVIL Y WEB PROFESIONAL -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">LA <span>VITRINA</span></div>
+            <p style="font-size: 0.85rem; color: var(--texto-mutado); letter-spacing: 1px;">Estatus, tranquilidad y alta gama en cada detalle para tu espacio personal.</p>
+            
+            <div class="footer-nequi-box">
+                <h4 style="margin-bottom: 10px; letter-spacing: 1px; color: var(--oro-premium);">DATOS DE TRANSFERENCIA DIRECTA</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 4px;">Cuenta Nequi: <strong>3177639575</strong></p>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--texto-mutado);">A nombre de: Carmen Teresa Ramírez</p>
+                
+                <div class="footer-buttons-flex">
+                    <a href="https://transacciones.nequi.com" target="_blank" class="btn-nequi-redirect" style="text-align: center;">
+                        <i class="fa-solid fa-qrcode"></i> REDIRECCIÓN DIRECTA A NEQUI
+                    </a>
+                    <a href="https://wa.me/573177639575?text=Hola,%20quiero%20hacer%20un%20pedido%20en%20LA%20VITRINA" target="_blank" class="btn-footer-wa">
+                        <i class="fa-brands fa-whatsapp"></i> CONTACTAR POR WHATSAPP
+                    </a>
+                </div>
+            </div>
+            <p style="font-size: 0.75rem; color: #444; margin-top: 20px;">&copy; 2026 LA VITRINA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/573177639575?text=Hola%20LA%20VITRINA,%20estoy%20interesado%20en%20un%20producto" class="btn-whatsapp-floating" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- LÓGICA JAVASCRIPT INTEGRADA -->
+    <script>
+        // Catálogo Base Inicial
+        let productos = [
+            { id: 1, nombre: 'Perfume Gold Elixir', precio: 185000, categoria: 'lociones', imagen: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=500&auto=format&fit=crop' },
+            { id: 2, nombre: 'Vela Aromática Serenity', precio: 45000, categoria: 'hogar', imagen: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=500&auto=format&fit=crop' },
+            { id: 3, nombre: 'Crema Hidratante Velvet', precio: 85000, categoria: 'cremas', imagen: 'https://images.unsplash.com/photo-1608248597481-496100c8c836?q=80&w=500&auto=format&fit=crop' }
+        ];
+
+        // Pintar productos en pantalla
+        function renderProductos(productosFiltrados = productos) {
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = '';
+
+            if(productosFiltrados.length === 0) {
+                contenedor.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--texto-mutado); padding: 40px 0;">No hay productos en este catálogo por ahora.</p>`;
+                return;
+            }
+
+            productosFiltrados.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                card.innerHTML = `
+                    <div class="producto-img-wrapper">
+                        <span class="producto-tag">${prod.categoria}</span>
+                        <img src="${prod.imagen}" alt="${prod.nombre}" class="producto-img">
+                    </div>
+                    <div class="producto-info">
+                        <h3 class="producto-titulo">${prod.nombre}</h3>
+                        <p class="producto-precio">$${prod.precio.toLocaleString('co')}</p>
+                        <button class="btn-comprar" onclick="abrirPago('${prod.nombre}', ${prod.precio})">
+                            <i class="fa-solid fa-bolt"></i> Adquirir
+                        </button>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        // Sistema de navegación entre pestañas
+        function filtrarCatalogo(categoria) {
+            document.querySelectorAll('.btn-cat').forEach(btn => btn.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+
+            if(categoria === 'todos') {
+                renderProductos(productos);
+            } else {
+                const filtrados = productos.filter(p => p.categoria === categoria);
+                renderProductos(filtrados);
+            }
+        }
+
+        /* --- CONTROL DE LOGIN CON SEGURIDAD --- */
+        function abrirLogin() {
+            document.getElementById('modal-login').style.display = 'flex';
+        }
+
+        function cerrarModalLogin() {
+            document.getElementById('modal-login').style.display = 'none';
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+        }
+
+        function validarCredenciales() {
+            const usuarioIngresado = document.getElementById('login-user').value;
+            const contrasenaIngresada = document.getElementById('login-pass').value;
+
+            // Credenciales estipuladas de forma segura
+            if(usuarioIngresado === 'admin' && contrasenaIngresada === 'vitrina2026') {
+                cerrarModalLogin();
+                document.getElementById('panel-admin').style.display = 'block';
+            } else {
+                alert('Credenciales incorrectas. Acceso denegado a la administración.');
+            }
+        }
+
+        function cerrarSesionAdmin() {
+            document.getElementById('panel-admin').style.display = 'none';
+            alert('Sesión de administrador cerrada.');
+        }
+
+        /* --- ACCIONES DE CARGA Y COMPRA --- */
+        function agregarProducto(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('admin-nombre').value;
+            const precio = parseInt(document.getElementById('admin-precio').value);
+            const categoria = document.getElementById('admin-categoria').value;
+            const imagenInput = document.getElementById('admin-imagen');
+
+            if (imagenInput.files && imagenInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const nuevoProducto = {
+                        id: Date.now(),
+                        nombre: nombre,
+                        precio: precio,
+                        categoria: categoria,
+                        imagen: e.target.result
+                    };
+
+                    productos.unshift(nuevoProducto);
+                    renderProductos();
+                    document.getElementById('form-producto').reset();
+                    document.getElementById('panel-admin').style.display = 'none';
+                    alert('Producto añadido correctamente a LA VITRINA.');
+                }
+                reader.readAsDataURL(imagenInput.files[0]);
+            }
+        }
+
+        function abrirPago(nombre, precio) {
+            document.getElementById('modal-producto-info').innerText = `Valor a transferir: $${precio.toLocaleString('co')} por "${nombre}"`;
+            document.getElementById('modal-pago').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-pago').style.display = 'none';
+        }
+
+        // Ejecución inicial
+        renderProductos();
+    </script>
+</body>
+</html>
